@@ -1,0 +1,351 @@
+/* lista de categorias escura */
+select {
+  color-scheme: dark;
+}
+
+.busca select,
+.formulario select {
+  appearance: none;
+  padding-right: 44px;
+  background: var(--bloco) url("seta.svg") no-repeat right 18px center;
+}
+
+option {
+  background: var(--bloco);
+  color: var(--texto);
+}
+
+/* botão liga/desliga */
+.opcao input#perfil-artista {
+  appearance: none;
+  flex: none;
+  width: 48px;
+  height: 26px;
+  border-radius: 999px;
+  border: 1px solid var(--borda);
+  background: radial-gradient(circle at 12px 50%, var(--texto-suave) 9px, transparent 10px) var(--fundo);
+  cursor: pointer;
+}
+
+.opcao input#perfil-artista:checked {
+  background: radial-gradient(circle at 34px 50%, white 9px, transparent 10px), var(--degrade);
+}
+
+.cartoes {
+  display: grid;
+  gap: 12px;
+  margin-bottom: 30px;
+  overflow-wrap: anywhere;
+}
+
+.cartoes > div {
+  padding: 16px;
+  background: var(--bloco);
+  border: 1px solid var(--borda);
+  border-radius: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.cartoes button {
+  margin-top: auto;
+}
+
+/* ===== MODO ESCURO, AZUL MAIS CLARO ===== */
+:root {
+  --fundo: #101c36;
+  --bloco: #182747;
+  --bloco-claro: #21345c;
+  --borda: #35508a;
+  --texto: #eef4ff;
+  --texto-suave: #b3c5ea;
+  --azul: #5ea8ff;
+  --azul-claro: #8cc4ff;
+  --degrade: linear-gradient(135deg, #2f8fe8, #5b7ff0);
+}
+
+.topo {
+  background: rgba(16, 28, 54, 0.85);
+}
+
+.formulario.perigo {
+  margin-top: 24px;
+  border-left-color: var(--erro);
+}
+
+/* botões do cartão, um embaixo do outro com espaço */
+.arte .info button {
+  display: block;
+  width: 100%;
+  margin-top: 10px;
+}
+
+/* janela de confirmação */
+.pergunta {
+  width: min(400px, 92vw);
+  margin: auto;
+  padding: 24px;
+  background: var(--bloco);
+  color: var(--texto);
+  border: 1px solid var(--borda);
+  border-radius: 18px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+}
+
+.pergunta::backdrop {
+  background: rgba(8, 14, 30, 0.75);
+  backdrop-filter: blur(4px);
+}
+
+.pergunta p {
+  margin: 8px 0 16px;
+  color: var(--texto-suave);
+  line-height: 1.5;
+}
+
+.pergunta input {
+  width: 100%;
+  margin-bottom: 16px;
+  padding: 12px 14px;
+  font-size: 18px;
+  background: var(--fundo);
+  color: var(--texto);
+  border: 1px solid var(--borda);
+  border-radius: 10px;
+}
+
+.pergunta-botoes {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+button.perigo {
+  background: #d9455f;
+  border-color: transparent;
+  color: white;
+  font-weight: bold;
+}
+
+button.perigo:hover {
+  background: #c43550;
+}
+
+/* contadores do perfil */
+.contadores {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.contadores div {
+  padding: 16px 8px;
+  text-align: center;
+  background: var(--bloco);
+  border: 1px solid var(--borda);
+  border-radius: 14px;
+}
+
+.contadores strong {
+  display: block;
+  font-size: 30px;
+  color: var(--azul-claro);
+}
+
+.contadores span {
+  font-size: 13px;
+  color: var(--texto-suave);
+}
+
+/* ===== MENU ===== */
+.logo a {
+  color: inherit;
+  text-decoration: none;
+  background: var(--degrade);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.menu {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  margin-right: 16px;
+  padding: 4px;
+  background: var(--bloco);
+  border: 1px solid var(--borda);
+  border-radius: 999px;
+}
+
+.menu a {
+  padding: 7px 16px;
+  border-radius: 999px;
+  color: var(--texto-suave);
+  font-size: 14px;
+  text-decoration: none;
+}
+
+.menu a:hover {
+  color: var(--texto);
+  background: var(--bloco-claro);
+}
+
+.menu a.atual {
+  color: white;
+  background: var(--degrade);
+}
+
+@media (max-width: 700px) {
+  .menu {
+    margin-right: 0;
+    justify-content: center;
+    border-radius: 16px;
+  }
+}
+
+/* ===== CENTRALIZAÇÃO ===== */
+.titulo-pagina,
+.titulo-secao {
+  text-align: center;
+}
+
+.formulario,
+.formulario.estreito,
+.contadores {
+  width: 100%;
+  max-width: 640px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+#galeria,
+.grade {
+  grid-template-columns: repeat(auto-fit, minmax(230px, 260px));
+  justify-content: center;
+  align-items: start;
+  text-align: center;
+}
+
+#galeria:not(:has(.arte)),
+.grade:not(:has(.arte)) {
+  display: block;
+}
+
+/* categorias sempre à vista */
+#btn-filtrar {
+  display: none;
+}
+
+#lista-tags.escondido {
+  display: block;
+}
+
+/* ===== CARTÕES ===== */
+.arte {
+  padding: 10px;
+  text-align: left;
+}
+
+.arte .imagem {
+  height: auto;
+  aspect-ratio: 4 / 5;
+  border-radius: 10px;
+}
+
+.arte:hover img.imagem {
+  transform: none;
+}
+
+.arte .info {
+  padding: 12px 4px 4px;
+}
+
+.arte .linha {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  margin: 10px 0;
+}
+
+.arte .chip {
+  padding: 3px 10px;
+  border: 1px solid var(--borda);
+  border-radius: 8px;
+  color: var(--azul-claro);
+  font-size: 12px;
+}
+
+.arte .preco {
+  position: static;
+}
+
+.arte .autor {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 6px;
+  border: 1px solid var(--borda);
+  border-radius: 999px;
+  font-size: 13px;
+}
+
+.arte .autor img {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+/* ===== TOPO FIXO NO LUGAR ===== */
+html {
+  scrollbar-gutter: stable;
+}
+
+/* páginas com e sem rolagem têm a mesma largura */
+.topo {
+  min-height: 72px;
+}
+
+#botoes-topo > span {
+  max-width: 160px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* telas largas: menu sempre no centro, não importa o que há dos lados */
+@media (min-width: 1060px) {
+  .menu {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    margin: 0;
+    flex-wrap: nowrap;
+    white-space: nowrap;
+  }
+}
+
+/* telas menores: menu centralizado em uma linha própria */
+@media (max-width: 1059px) {
+  .topo {
+    flex-direction: column;
+    justify-content: center;
+  }
+
+  #botoes-topo {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .menu {
+    flex-basis: 100%;
+    justify-content: center;
+    margin: 0;
+  }
+}

@@ -1,0 +1,125 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model Usuario {
+  id       Int      @id @default(autoincrement())
+  nome     String
+  cpf      String   @unique
+  email    String   @unique
+  telefone String
+  senha    String
+  tipo     String   @default("CLIENTE") // CLIENTE ou ARTISTA
+  apelido   String?
+  bio       String?  @db.Text
+  avatarUrl String?  @db.Text
+  criadoEm DateTime @default(now())
+  obras    Obra[]
+  pedidos  Pedido[]
+  notificacoes Notificacao[]
+  comissoesPedidas Comissao[] @relation("cliente")
+  comissoesPegas   Comissao[] @relation("artista")
+}
+
+model Obra {
+  id        Int      @id @default(autoincrement())
+  titulo    String
+  descricao String?  @db.Text
+  preco     Float?
+  categoria String
+  imagemUrl String?  @db.Text
+  criadoEm  DateTime @default(now())
+
+  artistaId Int
+  artista   Usuario  @relation(fields: [artistaId], references: [id])
+  pedidos   Pedido[]
+  etapas    Etapa[]
+}
+
+model Pedido {
+  id       Int      @id @default(autoincrement())
+  preco    Float
+  status   String   @default("PENDENTE") // PENDENTE ou PAGO
+  criadoEm DateTime @default(now())
+  liberarEm   DateTime? // depois dessa data o valor é liberado sozinho
+  liberadoEm  DateTime? // vazio = pagamento ainda retido
+  eventos     EventoPedido[]
+
+  obraId      Int
+  obra        Obra    @relation(fields: [obraId], references: [id])
+  compradorId Int
+  comprador   Usuario @relation(fields: [compradorId], references: [id])
+
+  @@unique([obraId, compradorId])
+}
+
+model Comissao {
+  id        Int      @id @default(autoincrement())
+  titulo    String
+  descricao String   @db.Text
+  orcamento Float
+  status    String   @default("ABERTA") // ABERTA, EM_ANDAMENTO, ENTREGUE, CONCLUIDA, CANCELADA
+  criadoEm  DateTime @default(now())
+
+  clienteId Int
+  cliente   Usuario  @relation("cliente", fields: [clienteId], references: [id])
+  artistaId Int?
+  artista   Usuario? @relation("artista", fields: [artistaId], references: [id])
+  referencias Referencia[]
+
+  // entrega: o artista envia a arte e o cliente confirma e avalia
+  entregaUrl      String?   @db.Text
+  entregaMensagem String?   @db.Text
+  entregueEm      DateTime?
+  motivoRecusa    String?   @db.Text // preenchido quando o cliente pede ajustes
+  nota            Int?      // 1 a 5
+  comentario      String?   @db.Text
+  avaliadoEm      DateTime?
+}
+
+// imagens de referência (opcionais) enviadas junto com o pedido
+model Referencia {
+  id        Int      @id @default(autoincrement())
+  imagemUrl String   @db.Text
+  criadoEm  DateTime @default(now())
+
+  comissaoId Int
+  comissao   Comissao @relation(fields: [comissaoId], references: [id], onDelete: Cascade)
+}
+
+// provas do processo (esboço, linha, cor...) de uma obra
+model Etapa {
+  id        Int      @id @default(autoincrement())
+  imagemUrl String   @db.Text
+  descricao String?  @db.Text
+  criadoEm  DateTime @default(now())
+
+  obraId Int
+  obra   Obra @relation(fields: [obraId], references: [id], onDelete: Cascade)
+}
+
+// histórico de cada compra (quem fez o quê e quando)
+model EventoPedido {
+  id       Int      @id @default(autoincrement())
+  texto    String
+  criadoEm DateTime @default(now())
+
+  pedidoId Int
+  pedido   Pedido @relation(fields: [pedidoId], references: [id], onDelete: Cascade)
+}
+
+// avisos de cada mudança de status
+model Notificacao {
+  id       Int      @id @default(autoincrement())
+  texto    String
+  lida     Boolean  @default(false)
+  criadoEm DateTime @default(now())
+
+  usuarioId Int
+  usuario   Usuario @relation(fields: [usuarioId], references: [id], onDelete: Cascade)
+}

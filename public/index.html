@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pickart</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="/extras.css">
+  <link rel="stylesheet" href="/pf/pf.css">
+  <link rel="stylesheet" href="/home.css">
+</head>
+<body>
+
+  <!-- ===== TOPO ===== -->
+  <header class="topo">
+    <h1 class="logo">PICKART</h1>
+    <div id="botoes-topo">
+      <button id="btn-entrar">Entrar</button>
+      <button id="btn-registrar" class="escuro">Registrar</button>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ===== BUSCA ===== -->
+    <section class="busca">
+      <h2 class="hero-titulo">Arte feita por gente de verdade</h2>
+      <p class="hero-sub">Descubra artistas, compre obras prontas ou peça uma comissão sob medida.</p>
+      <input type="text" id="campo-busca" placeholder="Pesquisar por obra ou artista" aria-label="Pesquisar">
+      <button id="btn-filtrar" class="escuro">Filtrar</button>
+      <div id="lista-tags" class="escondido"></div>
+    </section>
+
+    <!-- ===== ARTES (exemplo) ===== -->
+    <div class="galeria-topo">
+      <h3>Obras recentes</h3>
+      <span id="contagem-obras"></span>
+    </div>
+    <section id="galeria"></section>
+    <div id="mais-obras" class="mais-obras escondido">
+      <button id="btn-mais">Ver mais obras</button>
+    </div>
+
+    <div class="blocos">
+    <!-- ===== BLOCO 1 ===== -->
+    <section class="bloco">
+      <h2>Pickart</h2>
+      <h3>Escolha a sua Arte</h3>
+      <p>O Pickart é o site perfeito pro comissionamento e compartilhamento de sua arte.</p>
+    </section>
+
+    <!-- ===== BLOCO 2 ===== -->
+    <section class="bloco direita">
+      <h2>Pickart</h2>
+      <h3>Escolha a sua Arte</h3>
+      <p>O Pickart é o site perfeito pro comissionamento e compartilhamento de sua arte.</p>
+    </section>
+
+    </div>
+
+  </main>
+
+  <!-- ===== RODAPÉ ===== -->
+  <footer class="rodape">
+    <p><strong>Pickart</strong> · Direitos Reservados</p>
+  </footer>
+
+  <!-- ===== JANELA: ENTRAR ===== -->
+  <div id="janela-entrar" class="janela escondido">
+    <form id="form-entrar" class="caixa">
+      <button type="button" class="fechar">X</button>
+      <h2>Entrar</h2>
+      <input type="text" id="entrar-login" placeholder="CPF (só números) ou e-mail" required>
+      <input type="password" id="entrar-senha" placeholder="Senha" required>
+      <p class="mensagem" id="msg-entrar"></p>
+      <button type="submit" class="escuro">Entrar</button>
+    </form>
+  </div>
+
+  <!-- ===== JANELA: REGISTRAR ===== -->
+  <div id="janela-registrar" class="janela escondido">
+    <form id="form-registrar" class="caixa">
+      <button type="button" class="fechar">X</button>
+      <h2>Registrar</h2>
+      <input type="text" id="reg-nome" placeholder="Nome" required>
+      <input type="text" id="reg-cpf" placeholder="CPF (só números)" required>
+      <input type="email" id="reg-email" placeholder="E-mail" required>
+      <input type="text" id="reg-telefone" placeholder="Telefone (só números)" required>
+      <input type="password" id="reg-senha" placeholder="Senha (mín. 8 caracteres)" required>
+      <select id="reg-tipo">
+        <option value="CLIENTE">Sou cliente</option>
+        <option value="ARTISTA">Sou artista</option>
+      </select>
+      <p class="mensagem" id="msg-registrar"></p>
+      <button type="submit" class="escuro">Criar conta</button>
+    </form>
+  </div>
+
+  <script src="comum.js"></script>
+  <script src="pf/pf.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

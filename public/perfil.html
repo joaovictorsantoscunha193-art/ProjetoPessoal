@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pickart - Meu perfil</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="/extras.css">
+  <link rel="stylesheet" href="/pf/pf.css">
+</head>
+<body>
+
+  <!-- ===== TOPO ===== -->
+  <header class="topo">
+    <h1 class="logo">PICKART</h1>
+    <div id="botoes-topo">
+      <button id="btn-painel">Meu painel</button>
+      <button id="btn-sair" class="escuro">Sair</button>
+    </div>
+  </header>
+
+  <main>
+    <h2 class="titulo-pagina">Meu perfil</h2>
+
+    <!-- ===== FORMULÁRIO DO PERFIL ===== -->
+    <div id="contadores" class="contadores"></div>
+
+    <form id="form-perfil" class="formulario estreito">
+      <img id="foto-preview" class="avatar escondido" alt="Foto de perfil">
+      <input type="text" id="perfil-email" disabled>
+      <input type="text" id="perfil-nome" placeholder="Nome" required>
+      <input type="text" id="perfil-apelido" placeholder="Apelido (opcional)">
+      <textarea id="perfil-bio" placeholder="Bio (opcional)"></textarea>
+      <label>Foto de perfil (até 20 MB)
+        <input type="file" id="perfil-foto" accept="image/jpeg,image/png,image/webp,image/gif">
+      </label>
+
+      <label class="opcao">
+        <input type="checkbox" id="perfil-artista">
+        Modo artista
+      </label>
+
+      <p class="mensagem" id="msg-perfil"></p>
+      <button type="submit" class="escuro">Salvar</button>
+    </form>
+
+    <div class="formulario estreito perigo">
+      <h3>Excluir conta</h3>
+      <p>Apaga seu perfil, obras, compras e pedidos. Não dá para desfazer.</p>
+      <input type="password" id="excluir-senha" placeholder="Digite sua senha">
+      <p class="mensagem" id="msg-excluir"></p>
+      <button type="button" id="btn-excluir" class="apagar">Excluir minha conta</button>
+    </div>
+  </main>
+
+  <!-- ===== RODAPÉ ===== -->
+  <footer class="rodape">
+    <p><strong>Pickart</strong> · Direitos Reservados</p>
+  </footer>
+
+  <script src="comum.js"></script>
+  <script src="pf/pf.js"></script>
+  <script src="perfil.js"></script>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <base href="/">
+  <title>Pickart - Perfil do Artista</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="/extras.css">
+  <link rel="stylesheet" href="/pf/pf.css">
+</head>
+<body>
+
+  <!-- ===== TOPO ===== -->
+  <header class="topo">
+    <h1 class="logo">PICKART</h1>
+    <div id="botoes-topo">
+      <button onclick="window.location.href = 'index.html'">Início</button>
+    </div>
+  </header>
+
+  <main>
+    <!-- ===== CABEÇALHO DO ARTISTA ===== -->
+    <section id="cabecalho" class="perfil-publico"></section>
+
+    <!-- ===== PORTFÓLIO ===== -->
+    <h3 class="titulo-secao">Portfólio</h3>
+    <section id="portfolio" class="grade"></section>
+
+    <h3 class="titulo-secao">Já vendidas</h3>
+    <section id="vendidas" class="grade"></section>
+  </main>
+
+  <footer class="rodape">
+    <p><strong>Pickart</strong> · Direitos Reservados</p>
+  </footer>
+
+  <script src="comum.js"></script>
+  <script src="pf/pf.js"></script>
+  <script src="pf/artista-perfil.js"></script>
+</body>
+</html>

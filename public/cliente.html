@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pickart - Painel do Cliente</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="/extras.css">
+  <link rel="stylesheet" href="/pf/pf.css">
+</head>
+<body>
+
+  <!-- ===== TOPO ===== -->
+  <header class="topo">
+    <h1 class="logo">PICKART</h1>
+    <div id="botoes-topo">
+      <span id="nome-usuario"></span>
+      <button id="btn-inicio">Início</button>
+      <button id="btn-perfil">Meu perfil</button>
+      <button id="btn-sair" class="escuro">Sair</button>
+    </div>
+  </header>
+
+  <main>
+    <h2 class="titulo-pagina">Painel do Cliente</h2>
+
+    <!-- ===== BUSCA ===== -->
+    <section class="busca">
+      <input type="text" id="campo-busca" placeholder="Pesquisar arte ou artista">
+      <select id="filtro-categoria">
+        <option value="">Todas as categorias</option>
+        <option value="Tradicional">Tradicional</option>
+        <option value="Digital">Digital</option>
+        <option value="Anime">Anime</option>
+        <option value="Pixel Art">Pixel Art</option>
+      </select>
+    </section>
+
+    <!-- ===== ARTES DOS ARTISTAS ===== -->
+    <section id="galeria" class="grade"></section>
+  </main>
+
+  <!-- ===== RODAPÉ ===== -->
+  <footer class="rodape">
+    <p><strong>Pickart</strong> · Direitos Reservados</p>
+  </footer>
+
+  <script src="comum.js"></script>
+  <script src="pf/pf.js"></script>
+  <script src="cliente.js"></script>
+</body>
+</html>

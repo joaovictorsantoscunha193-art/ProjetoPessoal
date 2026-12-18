@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pickart - Painel do Artista</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="/extras.css">
+  <link rel="stylesheet" href="/pf/pf.css">
+</head>
+<body>
+
+  <!-- ===== TOPO ===== -->
+  <header class="topo">
+    <h1 class="logo">PICKART</h1>
+    <div id="botoes-topo">
+      <span id="nome-usuario"></span>
+      <button id="btn-inicio">Início</button>
+      <button id="btn-perfil">Meu perfil</button>
+      <button id="btn-sair" class="escuro">Sair</button>
+    </div>
+  </header>
+
+  <main>
+    <h2 class="titulo-pagina">Painel do Artista</h2>
+
+    <!-- ===== NOVA POSTAGEM ===== -->
+    <form id="form-obra" class="formulario">
+      <h3>Nova postagem</h3>
+      <input type="text" id="obra-titulo" placeholder="Título da arte" required>
+      <textarea id="obra-descricao" placeholder="Descrição (opcional)"></textarea>
+      <input type="number" id="obra-preco" min="0" step="0.01" placeholder="Preço em R$ (opcional)">
+      <select id="obra-categoria">
+        <option value="Tradicional">Tradicional</option>
+        <option value="Digital">Digital</option>
+        <option value="Anime">Anime</option>
+        <option value="Pixel Art">Pixel Art</option>
+      </select>
+      <label>Imagem (até 20 MB)
+        <input type="file" id="obra-imagem" accept="image/jpeg,image/png,image/webp,image/gif">
+      </label>
+      <p class="mensagem" id="msg-obra"></p>
+      <button type="submit" class="escuro">Postar</button>
+    </form>
+
+    <!-- ===== MEU PORTFÓLIO ===== -->
+    <h3 class="titulo-secao">Meu portfólio</h3>
+    <section id="portfolio" class="grade"></section>
+
+    <h3 class="titulo-secao" id="titulo-vendidas">Obras vendidas</h3>
+    <section id="vendidas" class="grade"></section>
+  </main>
+
+  <!-- ===== RODAPÉ ===== -->
+  <footer class="rodape">
+    <p><strong>Pickart</strong> · Direitos Reservados</p>
+  </footer>
+
+  <script src="comum.js"></script>
+  <script src="pf/pf.js"></script>
+  <script src="artista.js"></script>
+</body>
+</html>
